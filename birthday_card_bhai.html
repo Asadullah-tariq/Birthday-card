@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Janamdin Mubarak, Engineer AbdulRehman Tariq!</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#ff6b6b;--muted:#94a3b8}
+    html,body{height:100%;margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:radial-gradient(ellipse at 10% 10%,rgba(255,107,107,0.06),transparent 15%),var(--bg);color:#fff}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:2rem}
+    .card{width:100%;max-width:920px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    .top{display:flex;gap:20px;align-items:center}
+    .photo{width:170px;height:170px;border-radius:14px;background:linear-gradient(135deg,#0ea5a9,#7c3aed);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .photo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+    h1{margin:0;font-size:2.1rem;line-height:1.02}
+    p.lead{margin:8px 0 0;color:var(--muted)}
+    .message{margin-top:18px;background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+    .buttons{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#111;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .footer{margin-top:14px;color:var(--muted);font-size:0.9rem}
+    @media(max-width:720px){.top{flex-direction:column;align-items:center}.photo{width:140px;height:140px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <canvas class="confetti" id="confettiCanvas"></canvas>
+      <div class="top">
+        <div class="photo" id="photo">
+          <img id="photoImg" src="your-photo.jpg" alt="Bhai ka photo" onerror="this.style.display='none'">
+          <span id="photoPlaceholder">E</span>
+        </div>
+        <div style="flex:1">
+          <h1 id="title">Janamdin Mubarak, <span id="bhaiName">Engineer AbdulRehman Tariq</span> 🎉</h1>
+          <p class="lead" id="subtitle">Paidaish ki tareekh: <strong>7 October 2006</strong></p>
+          <div class="buttons">
+            <button class="btn" id="playBtn">🎵 Gaana bajao</button>
+            <button class="btn secondary" id="shareBtn">Share Link</button>
+            <button class="btn secondary" id="downloadBtn">Download Card</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="message" id="messageBox">
+        <p id="message">Engineer AbdulRehman Tariq, tujhe is din pe dil se dua — Allah tujhe ilm, izzat aur kamyabi ke un buland maqamon tak le jaye jahan teri soch bhi muskura uthe. Janamdin mubarak ho, bhai!</p>
+      </div>
+
+      <div class="footer">Tip: <code>your-photo.jpg</code> ko apni photo se replace karo, aur agar gaana dalna hai to <code>song.mp3</code> naam ka file card ke folder me rakh do.</div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    const playBtn=document.getElementById('playBtn');
+    const shareBtn=document.getElementById('shareBtn');
+    const downloadBtn=document.getElementById('downloadBtn');
+    const audio=document.getElementById('bgAudio');
+
+    playBtn.addEventListener('click',()=>{
+      if(audio.paused){audio.play();playBtn.textContent='⏸️ Ruko';}
+      else{audio.pause();playBtn.textContent='🎵 Gaana bajao';}
+    });
+
+    shareBtn.addEventListener('click',()=>{
+      try{
+        const url=location.href;
+        navigator.clipboard.writeText(url).then(()=>alert('Link copy hogya — ab share kar do!'));
+      }catch(e){alert('Share nahi ho paaya. File upload kar ke link bhej do.');}
+    });
+
+    downloadBtn.addEventListener('click',()=>{
+      const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='birthday-card-Engineer-AbdulRehman-Tariq.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    (function confetti(){
+      const c=document.getElementById('confettiCanvas');
+      const ctx=c.getContext('2d');
+      let W,H;function resize(){W=c.width=card.clientWidth;H=c.height=card.clientHeight;}window.addEventListener('resize',resize);resize();
+      const pieces=[];const colors=['#ff6b6b','#ffd166','#6bf178','#6bb8ff','#d291ff'];
+      function spawn(){for(let i=0;i<30;i++){pieces.push({x:Math.random()*W,y:-10+Math.random()*-200,r:6+Math.random()*8,c:colors[Math.floor(Math.random()*colors.length)],vx:-1+Math.random()*2,vy:2+Math.random()*4,rot:Math.random()*6})}}
+      function draw(){ctx.clearRect(0,0,W,H);for(let p of pieces){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);ctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=0.04;if(p.y>H+50)p.y=-20,p.x=Math.random()*W;}}
+      spawn();setInterval(spawn,2200);function loop(){draw();requestAnimationFrame(loop);}loop();
+    })();
+  </script>
+</body>
+</html>
