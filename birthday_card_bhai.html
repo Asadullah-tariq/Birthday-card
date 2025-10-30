@@ -1,94 +1,128 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Janamdin Mubarak, Engineer AbdulRehman Tariq!</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>جنم دن مبارک — ABDULRAHEEM TARIQ</title>
   <style>
-    :root{--bg:#0f172a;--card:#0b1220;--accent:#ff6b6b;--muted:#94a3b8}
-    html,body{height:100%;margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:radial-gradient(ellipse at 10% 10%,rgba(255,107,107,0.06),transparent 15%),var(--bg);color:#fff}
-    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:2rem}
-    .card{width:100%;max-width:920px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(2,6,23,0.6);position:relative;overflow:hidden}
-    .top{display:flex;gap:20px;align-items:center}
-    .photo{width:170px;height:170px;border-radius:14px;background:linear-gradient(135deg,#0ea5a9,#7c3aed);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700}
-    .photo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-    h1{margin:0;font-size:2.1rem;line-height:1.02}
-    p.lead{margin:8px 0 0;color:var(--muted)}
-    .message{margin-top:18px;background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
-    .buttons{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-    .btn{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#111;font-weight:700;cursor:pointer}
-    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
-    .confetti{position:absolute;inset:0;pointer-events:none}
-    .footer{margin-top:14px;color:var(--muted);font-size:0.9rem}
-    @media(max-width:720px){.top{flex-direction:column;align-items:center}.photo{width:140px;height:140px}}
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #a78bfa;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #c7d2fe;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      backdrop-filter: blur(6px);
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    .card h2 {
+      color: #c4b5fd;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .card p {
+      line-height: 1.8;
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .dua {
+      margin-top: 20px;
+      background: linear-gradient(90deg, rgba(139,92,246,0.1), rgba(79,70,229,0.1));
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 5px solid #8b5cf6;
+      color: #cbd5e1;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      background: linear-gradient(0deg, rgba(255,255,255,0.05), transparent);
+    }
+
+    .shine {
+      background: linear-gradient(90deg, #8b5cf6, #22d3ee, #8b5cf6);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s infinite linear;
+    }
+
+    @keyframes shine {
+      0% { background-position: 0%; }
+      100% { background-position: 300%; }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card" id="card">
-      <canvas class="confetti" id="confettiCanvas"></canvas>
-      <div class="top">
-        <div class="photo" id="photo">
-          <img id="photoImg" src="your-photo.jpg" alt="Bhai ka photo" onerror="this.style.display='none'">
-          <span id="photoPlaceholder">E</span>
-        </div>
-        <div style="flex:1">
-          <h1 id="title">Janamdin Mubarak, <span id="bhaiName">Engineer AbdulRehman Tariq</span> 🎉</h1>
-          <p class="lead" id="subtitle">Paidaish ki tareekh: <strong>7 October 2006</strong></p>
-          <div class="buttons">
-            <button class="btn" id="playBtn">🎵 Gaana bajao</button>
-            <button class="btn secondary" id="shareBtn">Share Link</button>
-            <button class="btn secondary" id="downloadBtn">Download Card</button>
-          </div>
-        </div>
-      </div>
+  <header>
+    <h1 class="shine">🎂 جنم دن مبارک، ABDULRAHEEM TARIQ 🎂</h1>
+    <p>ایک خواب جو سفید کوٹ میں سچ ہونے کا منتظر ہے</p>
+  </header>
 
-      <div class="message" id="messageBox">
-        <p id="message">Engineer AbdulRehman Tariq, tujhe is din pe dil se dua — Allah tujhe ilm, izzat aur kamyabi ke un buland maqamon tak le jaye jahan teri soch bhi muskura uthe. Janamdin mubarak ho, bhai!</p>
-      </div>
+  <main>
+    <div class="card">
+      <h2>تیری منزل علم ہے، تیرا عزم ایمان ہے</h2>
+      <p>اے عبدالرحیم! تو وہ ستارہ ہے جو اپنی روشنی سے دوسروں کے دکھ مٹائے گا۔</p>
+      <p>ڈاکٹر بننے کی یہ خواہش تیری پہچان بنے، اور تیرا ہر قدم کامیابی کی طرف بڑھتا رہے۔</p>
+      <p>May your hands heal hearts, may your mind serve knowledge, and may your soul always shine in the light of truth.</p>
 
-      <div class="footer">Tip: <code>your-photo.jpg</code> ko apni photo se replace karo, aur agar gaana dalna hai to <code>song.mp3</code> naam ka file card ke folder me rakh do.</div>
+      <div class="dua">
+        <strong>دعا:</strong>
+        <p>اللّٰہ تجھے صحت، علم، حوصلہ اور عزت عطا فرمائے۔ تیرے خواب حقیقت بنیں، تیرے راستے آسان ہوں، اور تیرے والدین تجھ پر فخر کریں۔ آمین۔</p>
+      </div>
     </div>
-  </div>
+  </main>
 
-  <audio id="bgAudio" src="song.mp3" preload="auto"></audio>
-
-  <script>
-    const playBtn=document.getElementById('playBtn');
-    const shareBtn=document.getElementById('shareBtn');
-    const downloadBtn=document.getElementById('downloadBtn');
-    const audio=document.getElementById('bgAudio');
-
-    playBtn.addEventListener('click',()=>{
-      if(audio.paused){audio.play();playBtn.textContent='⏸️ Ruko';}
-      else{audio.pause();playBtn.textContent='🎵 Gaana bajao';}
-    });
-
-    shareBtn.addEventListener('click',()=>{
-      try{
-        const url=location.href;
-        navigator.clipboard.writeText(url).then(()=>alert('Link copy hogya — ab share kar do!'));
-      }catch(e){alert('Share nahi ho paaya. File upload kar ke link bhej do.');}
-    });
-
-    downloadBtn.addEventListener('click',()=>{
-      const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='birthday-card-Engineer-AbdulRehman-Tariq.html';
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    (function confetti(){
-      const c=document.getElementById('confettiCanvas');
-      const ctx=c.getContext('2d');
-      let W,H;function resize(){W=c.width=card.clientWidth;H=c.height=card.clientHeight;}window.addEventListener('resize',resize);resize();
-      const pieces=[];const colors=['#ff6b6b','#ffd166','#6bf178','#6bb8ff','#d291ff'];
-      function spawn(){for(let i=0;i<30;i++){pieces.push({x:Math.random()*W,y:-10+Math.random()*-200,r:6+Math.random()*8,c:colors[Math.floor(Math.random()*colors.length)],vx:-1+Math.random()*2,vy:2+Math.random()*4,rot:Math.random()*6})}}
-      function draw(){ctx.clearRect(0,0,W,H);for(let p of pieces){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);ctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=0.04;if(p.y>H+50)p.y=-20,p.x=Math.random()*W;}}
-      spawn();setInterval(spawn,2200);function loop(){draw();requestAnimationFrame(loop);}loop();
-    })();
-  </script>
+  <footer>
+    — تمہارا دوست، جو تمہیں دنیا کی بلندیوں پر دیکھنا چاہتا ہے 🌙
+  </footer>
 </body>
 </html>
+
